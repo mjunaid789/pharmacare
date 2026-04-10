@@ -799,6 +799,11 @@ function deleteMedicine(id, name) {
     openDeleteModal();
 }
 
+// Edit medicine function
+function editMedicine(id) {
+    window.location.href = 'inventory.php?edit=' + id;
+}
+
 function confirmDelete() {
     const id = document.getElementById('confirmDelete').getAttribute('data-id');
     const form = document.createElement('form');
