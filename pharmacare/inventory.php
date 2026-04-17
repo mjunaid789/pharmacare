@@ -293,9 +293,9 @@ if (isset($_GET['edit'])) {
     /* ══════════════════════════════════════
        MODALS
     ══════════════════════════════════════ */
-    .pc-modal-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+    .pc-modal-overlay { position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.72); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 1.5rem; overflow-y: auto; }
     .pc-modal-overlay.open { display: flex; }
-    .pc-modal { background: var(--navy-card); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; width: 100%; max-width: 500px; box-shadow: 0 40px 80px rgba(0,0,0,.5); animation: modalIn .3s cubic-bezier(.34,1.56,.64,1) both; }
+    body.modal-open { overflow: hidden; }    .pc-modal { background: var(--navy-card); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 40px 80px rgba(0,0,0,.5); animation: modalIn .3s cubic-bezier(.34,1.56,.64,1) both; }
     @keyframes modalIn { from{opacity:0;transform:scale(.88) translateY(24px)} to{opacity:1;transform:none} }
     .pc-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 1.75rem; border-bottom: 1px solid var(--navy-border); }
     .pc-modal-title  { font-size: 1.05rem; font-weight: 700; color: white; display: flex; align-items: center; gap: .65rem; }
@@ -739,12 +739,12 @@ document.getElementById('todayDate').textContent = new Date().toLocaleDateString
 });
 
 // Modal functions
-function openAddModal() { document.getElementById('addModal').classList.add('open'); }
-function closeAddModal() { document.getElementById('addModal').classList.remove('open'); }
-function openEditModal() { document.getElementById('editModal').classList.add('open'); }
-function closeEditModal() { document.getElementById('editModal').classList.remove('open'); }
-function openDeleteModal() { document.getElementById('deleteModal').classList.add('open'); }
-function closeDeleteModal() { document.getElementById('deleteModal').classList.remove('open'); }
+function openAddModal() { document.getElementById('addModal').classList.add('open'); document.body.classList.add('modal-open'); }
+function closeAddModal() { document.getElementById('addModal').classList.remove('open'); document.body.classList.remove('modal-open'); }
+function openEditModal() { document.getElementById('editModal').classList.add('open'); document.body.classList.add('modal-open'); }
+function closeEditModal() { document.getElementById('editModal').classList.remove('open'); document.body.classList.remove('modal-open'); }
+function openDeleteModal() { document.getElementById('deleteModal').classList.add('open'); document.body.classList.add('modal-open'); }
+function closeDeleteModal() { document.getElementById('deleteModal').classList.remove('open'); document.body.classList.remove('modal-open'); }
 
 // Sidebar functions
 function openSidebar() { 
